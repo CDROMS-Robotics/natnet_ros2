@@ -8,3 +8,4 @@ config/*
 !config/conf_autogen.yaml
 test.*
 CITATION.cff
+*.so
