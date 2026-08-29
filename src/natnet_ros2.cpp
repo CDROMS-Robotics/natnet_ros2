@@ -510,7 +510,7 @@ void NatNetNode::process_rigid_body_marker(sMarker &data)
     if (modelID == 0)
       return;
     geometry_msgs::msg::PointStamped msgMarkerPose;
-    msgMarkerPose.header.frame_id = std::to_string(modelID)+std::to_string(markerID);
+    msgMarkerPose.header.frame_id = "world";
     msgMarkerPose.header.stamp = remove_latency ? this->get_clock()->now()-frame_delay : this->get_clock()->now();
     msgMarkerPose.point.x = data.x;
     msgMarkerPose.point.y = data.y;
