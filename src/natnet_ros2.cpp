@@ -399,7 +399,7 @@ void NatNetNode::process_frame(sFrameOfMocapData* data)
         {
             process_pointcloud(data->LabeledMarkers[i]);
         }
-        if(pub_rigid_body_marker  && !bUnlabeled)
+        if(pub_rigid_body_marker)
         {
             process_rigid_body_marker(data->LabeledMarkers[i]);
         }
@@ -507,7 +507,8 @@ void NatNetNode::process_rigid_body_marker(sMarker &data)
 {
     int modelID, markerID;
     NatNet_DecodeID( data.ID, &modelID, &markerID );
-
+    if (modelID == 0)
+      return;
     geometry_msgs::msg::PointStamped msgMarkerPose;
     msgMarkerPose.header.frame_id = std::to_string(modelID)+std::to_string(markerID);
     msgMarkerPose.header.stamp = remove_latency ? this->get_clock()->now()-frame_delay : this->get_clock()->now();
@@ -515,7 +516,8 @@ void NatNetNode::process_rigid_body_marker(sMarker &data)
     msgMarkerPose.point.y = data.y;
     msgMarkerPose.point.z = data.z;
 
-    RigidbodyMarkerPub[std::to_string(modelID)+std::to_string(markerID)]->publish(msgMarkerPose);
+    if (RigidbodyMarkerPub.count(std::to_string(modelID)+std::to_string(markerID)) > 0)
+      RigidbodyMarkerPub[std::to_string(modelID)+std::to_string(markerID)]->publish(msgMarkerPose);
 }
 
 void NatNetNode::del_info()
